@@ -1,0 +1,9 @@
+# Reference: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+# Reference: https://kubernetes.io/docs/tutorials/configuration/configure-persistent-volume-storage/
+---
+apiVersion: "kustomize.config.k8s.io/v1beta1"
+kind: "Kustomization"
+
+resources:
+  - "statefulset-rwo.yaml"
+...

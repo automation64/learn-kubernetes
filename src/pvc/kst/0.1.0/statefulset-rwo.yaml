@@ -1,0 +1,50 @@
+# Reference: https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/
+---
+apiVersion: "apps/v1"
+kind: "StatefulSet"
+metadata:
+  labels:
+    app: "pvc-rwo"
+  name: "pvc-rwo"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: "pvc-rwo"
+  template:
+    metadata:
+      labels:
+        app: "pvc-rwo"
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 6464
+      containers:
+        - image: "busybox:latest"
+          name: "busybox"
+          resources:
+            requests:
+              cpu: "10m"
+              memory: "24Mi"
+            limits:
+              cpu: "20m"
+              memory: "32Mi"
+          securityContext:
+            readOnlyRootFilesystem: true
+          command:
+            - "/bin/sh"
+            - "-c"
+            - "while true; do df -h; sleep 10; done"
+          volumeMounts:
+            - name: "pvc-rwo"
+              mountPath: "/mnt/pvc-rwo"
+  volumeClaimTemplates:
+    - metadata:
+        name: "pvc-rwo"
+      spec:
+        accessModes:
+          - "ReadWriteOnce"
+        resources:
+          requests:
+            storage: "10Mi"
+...

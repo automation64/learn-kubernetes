@@ -5,5 +5,7 @@ kind: "Kustomization"
 
 resources:
   - "deployment-horizontalpodautoscaler.yaml"
-  - "horizontalpodautoscaler.yaml"
+  - "statefulset-horizontalpodautoscaler.yaml"
+  - "horizontalpodautoscaler-deployment.yaml"
+  - "horizontalpodautoscaler-statefulset.yaml"
 ...
